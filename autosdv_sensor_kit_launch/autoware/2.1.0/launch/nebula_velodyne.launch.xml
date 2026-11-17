@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- The Velodyne driver, Autoware 2.1.0: Nebula's velodyne_launch_all_hw.xml from
+     nebula_velodyne. lidar.launch.xml includes this file. A 2.1.0 build installs
+     autoware/2.1.0/launch/'s copy over launch/'s, because Nebula 1.2 moved the
+     driver from nebula_ros to nebula_velodyne. -->
+<launch>
+  <arg name="sensor_model"/>
+  <arg name="launch_hw"/>
+  <arg name="config_file"/>
+  <include file="$(find-pkg-share nebula_velodyne)/launch/velodyne_launch_all_hw.xml">
+    <arg name="sensor_model" value="$(var sensor_model)"/>
+    <arg name="launch_hw" value="$(var launch_hw)"/>
+    <arg name="config_file" value="$(var config_file)"/>
+  </include>
+</launch>
