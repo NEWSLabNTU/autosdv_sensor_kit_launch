@@ -16,6 +16,7 @@
   <arg name="use_gnss" default="" description="Enable GNSS: true, false (empty = use suite default)"/>
   <arg name="use_ntrip" default="false" description="Enable NTRIP client for RTK corrections (ublox only)"/>
   <arg name="enable_zed_object_detection" default="" description="Enable ZED object detection: true, false (empty = use suite default)"/>
+  <arg name="zed_serial_number" default="0" description="Serial number of the ZED camera to open (0 = the first one found)"/>
   <!-- Off for a stack that has no gyro_odometer to feed (the coach-pursuit
        lab's dead reckoning reads velocity_status directly). -->
   <arg name="launch_vehicle_velocity_converter" default="true" description="velocity_status -> twist_with_covariance for gyro_odometer"/>
@@ -119,6 +120,7 @@
       <arg name="launch_driver" value="$(var launch_driver)"/>
       <arg name="camera_model" value="$(var final_camera_model)"/>
       <arg name="enable_zed_object_detection" value="$(var final_enable_zed_od)"/>
+      <arg name="zed_serial_number" value="$(var zed_serial_number)"/>
     </include>
 
     <!-- IMU Driver -->
@@ -126,6 +128,7 @@
       <arg name="launch_driver" value="$(var launch_driver)"/>
       <arg name="imu_source" value="$(var final_imu_source)"/>
       <arg name="camera_model" value="$(var final_camera_model)"/>
+      <arg name="zed_serial_number" value="$(var zed_serial_number)"/>
     </include>
 
     <!-- GNSS Driver -->

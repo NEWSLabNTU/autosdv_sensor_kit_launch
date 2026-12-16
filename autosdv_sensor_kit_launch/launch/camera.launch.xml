@@ -4,6 +4,7 @@
   <arg name="camera_model" default="zedxm" description="Camera model (zedxm, usb, or none)"/>
   <arg name="enable_zed_object_detection" default="false" description="Enable ZED object detection"/>
   <arg name="use_autoware_converter" default="true" description="Convert ZED objects to Autoware format"/>
+  <arg name="zed_serial_number" default="0" description="Serial number of the ZED camera to open (0 = the first one found)"/>
 
   <!-- Individual USB Camera Arguments -->
   <arg name="use_front_camera" default="true"/>
@@ -25,6 +26,7 @@
       <arg name="camera_model" value="$(var camera_model)"/>
       <arg name="enable_zed_object_detection" value="$(var enable_zed_object_detection)"/>
       <arg name="use_autoware_converter" value="$(var use_autoware_converter)"/>
+      <arg name="serial_number" value="$(var zed_serial_number)"/>
     </include>
     <!-- TF-only mode for simulation (no camera driver, just transforms) -->
     <include file="$(find-pkg-share autosdv_sensor_kit_launch)/launch/zed_tf_only.launch.xml" unless="$(var launch_driver)">

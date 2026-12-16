@@ -12,6 +12,7 @@
 
   <!-- Launch arguments -->
   <arg name="camera_name" default="zedxm" description="Camera name"/>
+  <arg name="serial_number" default="0" description="Serial number of the ZED to open; 0 opens the first one found, which is arbitrary with several connected"/>
   <arg name="camera_model" default="zedxm" description="Camera model"/>
 
   <!-- Config file paths -->
@@ -46,6 +47,7 @@
       <param from="$(var zed_imu_qos_config)"/>
       <param name="general.camera_name" value="$(var camera_name)"/>
       <param name="general.camera_model" value="$(var camera_model)"/>
+      <param name="general.serial_number" value="$(var serial_number)"/>
       <!-- Disable TF publishing - minimal mode -->
       <param name="pos_tracking.publish_tf" value="false"/>
       <param name="pos_tracking.publish_map_tf" value="false"/>

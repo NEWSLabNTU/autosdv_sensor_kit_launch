@@ -2,6 +2,7 @@
 <launch>
   <!-- Launch arguments -->
   <arg name="camera_name" default="zedxm" description="Camera name"/>
+  <arg name="serial_number" default="0" description="Serial number of the ZED to open; 0 opens the first one found, which is arbitrary with several connected"/>
   <arg name="camera_model" default="zedxm" description="Camera model (zed, zedm, zed2, zed2i, zedx, zedxm)"/>
   <arg name="enable_zed_object_detection" default="false" description="Enable ZED object detection"/>
   <arg name="use_autoware_converter" default="true" description="Convert ZED objects to Autoware format"/>
@@ -80,6 +81,7 @@
         <param from="$(var zed_imu_qos_config)"/>
         <param name="general.camera_name" value="$(var camera_name)"/>
         <param name="general.camera_model" value="$(var camera_model)"/>
+        <param name="general.serial_number" value="$(var serial_number)"/>
         <param name="pos_tracking.publish_tf" value="$(var publish_tf)"/>
         <param name="sensors.publish_imu_tf" value="$(var publish_imu_tf)"/>
         <extra_arg name="use_intra_process_comms" value="true"/>
@@ -100,6 +102,7 @@
         <param from="$(var zed_imu_qos_config)"/>
         <param name="general.camera_name" value="$(var camera_name)"/>
         <param name="general.camera_model" value="$(var camera_model)"/>
+        <param name="general.serial_number" value="$(var serial_number)"/>
         <param name="pos_tracking.publish_tf" value="$(var publish_tf)"/>
         <param name="sensors.publish_imu_tf" value="$(var publish_imu_tf)"/>
         <extra_arg name="use_intra_process_comms" value="true"/>
