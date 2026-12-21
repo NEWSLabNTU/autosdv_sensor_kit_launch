@@ -17,7 +17,7 @@
   <arg name="authenticate" default="true" description="Enable authentication"/>
   <arg name="username" default="FIXME" description="NTRIP username"/>
   <arg name="password" default="FIXME" description="NTRIP password"/>
-  <arg name="rtcm_frame_id" default="gnss_link" description="Frame ID for RTCM messages"/>
+  <arg name="rtcm_frame_id" default="gnss_base_link" description="Frame ID for RTCM messages"/>
 
   <!-- NTRIP Client Node -->
   <node pkg="ntrip_client" exec="ntrip_ros.py" name="ntrip_client" namespace="sensing/gnss/ntrip" output="screen" respawn="true" respawn_delay="5.0">

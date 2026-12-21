@@ -8,7 +8,7 @@ ublox_gps_node:
 
     # Device Configuration
     device: /dev/ublox-gps      # Symlink created by udev rules
-    frame_id: gnss_link
+    frame_id: gnss_base_link   # the frame in the sensor kit URDF
 
     # Save Configuration
     save:

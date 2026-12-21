@@ -12,11 +12,11 @@ def generate_launch_description():
     """launch file for blickfeld scanner as a component"""
     rviz_config = os.path.join(get_package_share_directory("blickfeld_driver"), "config", "blickfeld_scanner.rviz")
 
-    driver_config_file = os.path.join(get_package_share_directory("autosdv_sensor_kit_launch"), "config", "cube1.yaml")
+    driver_config_file = os.path.join(get_package_share_directory("autosdv_sensor_kit_launch"), "config", "cube1.param.yaml")
     driver_config = None
     # Load the parameters specific to ComposableNode
     with open(driver_config_file, "r") as yaml_file:
-        driver_config = yaml.safe_load(yaml_file)["bf_lidar"]["ros__parameters"]
+        driver_config = yaml.safe_load(yaml_file)["/**"]["ros__parameters"]
 
     container = ComposableNodeContainer(
         name="custom_container",

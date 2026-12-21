@@ -13,17 +13,18 @@
   <arg name="packet_mode" default="False" description="Enable packet topic output"/>
   <arg name="max_range" default="200.0" description="Maximum range in meters"/>
   <arg name="min_range" default="0.4" description="Minimum range in meters"/>
-  <arg name="coordinate_mode" default="0" description="Coordinate mode (0-4)"/>
+  <arg name="coordinate_mode" default="0" description="Axis order of the cloud: 0 is x up, y right, z forward, which the robin_w rotation in sensor_kit_calibration.yaml expects; 3 is x forward, y left, z up and needs that rotation removed"/>
 
   <!-- Optional arguments -->
   <arg name="replay_rosbag" default="False" description="Replay from rosbag"/>
   <arg name="pcap_file" default="" description="Path to PCAP file for replay"/>
   <arg name="log_level" default="info" description="Log level for LiDAR driver"/>
 
-  <!-- Topic remapping for AutoSDV compatibility -->
-  <arg name="frame_topic" default="/sensing/lidar/robin_w/pointcloud_raw"
+  <!-- Relative names: /sensing/lidar/iv_points in the full stack, which is what
+       the preprocessor, the recorders and the map tools read. -->
+  <arg name="frame_topic" default="iv_points"
        description="Output point cloud topic"/>
-  <arg name="packet_topic" default="/sensing/lidar/robin_w/packets"
+  <arg name="packet_topic" default="iv_packets"
        description="Output packet topic"/>
 
   <!-- Launch the Seyond driver node -->
@@ -38,12 +39,17 @@
     <arg name="multiple_return" value="$(var multiple_return)"/>
     <arg name="packet_mode" value="$(var packet_mode)"/>
 
-    <!-- Topic configuration - use simpler topic names that match Seyond -->
-    <arg name="frame_topic" value="iv_points"/>
-    <arg name="packet_topic" value="iv_packets"/>
+    <arg name="max_range" value="$(var max_range)"/>
+    <arg name="min_range" value="$(var min_range)"/>
+    <arg name="coordinate_mode" value="$(var coordinate_mode)"/>
+
+    <!-- Topic configuration -->
+    <arg name="frame_topic" value="$(var frame_topic)"/>
+    <arg name="packet_topic" value="$(var packet_topic)"/>
 
     <!-- Optional parameters -->
     <arg name="replay_rosbag" value="$(var replay_rosbag)"/>
+    <arg name="pcap_file" value="$(var pcap_file)"/>
     <arg name="log_level" value="$(var log_level)"/>
   </include>
 </launch>
