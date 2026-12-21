@@ -12,7 +12,7 @@
   <arg name="pointcloud_container_name" default="pointcloud_container"/>
   <!-- The preprocessing chain ending in concatenated/pointcloud. Off for a
        stack that reads the driver's cloud directly and runs no Autoware
-       perception or localization (the coach-pursuit lab's board detector). -->
+       perception or localization (e.g. a standalone marker detector). -->
   <arg name="launch_pointcloud_preprocessor" default="true" description="crop/deskew/passthrough to /sensing/lidar/concatenated/pointcloud"/>
   <arg name="robin_w_device_ip" default="172.168.1.10"/>
   <arg name="vlp32c_device_ip" default="192.168.7.10"/>
