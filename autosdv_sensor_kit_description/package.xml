@@ -11,6 +11,11 @@
   <buildtool_depend>ament_cmake_auto</buildtool_depend>
 
   <depend>velodyne_description</depend>
+  <!-- sensor_kit.xacro includes these with $(find ...) -->
+  <exec_depend>blickfeld_driver</exec_depend>
+  <exec_depend>imu_description</exec_depend>
+  <exec_depend>individual_params</exec_depend>
+  <exec_depend>zed_wrapper</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
