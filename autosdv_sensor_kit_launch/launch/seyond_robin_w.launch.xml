@@ -1,8 +1,8 @@
 <launch>
   <!-- Seyond Robin-W LiDAR Launch File for AutoSDV -->
-  <!-- Migration from innovusion driver to official Seyond driver -->
+  <!-- Official Seyond driver; replaced the innovusion driver and its
+       robin-w.launch.py, whose argument defaults these keep. -->
 
-  <!-- Arguments with defaults matching previous robin-w.launch.py -->
   <arg name="frame_id" default="robin_w" description="ROS frame ID"/>
   <arg name="device_ip" default="172.168.1.10" description="LiDAR IP address"/>
   <arg name="udp_port" default="8010" description="UDP port for data reception"/>

@@ -12,6 +12,8 @@
 
   <exec_depend>autoware_gnss_poser</exec_depend>
   <exec_depend>autoware_pointcloud_preprocessor</exec_depend>
+  <!-- pointcloud_preprocessor.launch.py, pointcloud_backend:=cuda -->
+  <exec_depend>autoware_cuda_pointcloud_preprocessor</exec_depend>
   <exec_depend>topic_tools</exec_depend>
   <exec_depend>ublox_gps</exec_depend>
   <exec_depend>ntrip_client</exec_depend>
